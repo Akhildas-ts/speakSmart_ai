@@ -222,6 +222,14 @@ async function serveStatic(req, res) {
     res.writeHead(200, { "Content-Type": MIME[path.extname(file)] ?? "application/octet-stream" });
     res.end(data);
   } catch {
+    if (url.pathname === "/") {
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end(
+        `SpeakSmart AI server is running.\n\n` +
+          `It is used by the SpeakSmart AI mobile app; there is no web page here.\n` +
+          `Status: /api/status\n`,
+      );
+    }
     throw new HttpError(404, "Not found");
   }
 }
