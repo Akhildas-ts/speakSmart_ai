@@ -251,6 +251,27 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// Check the credentials once at start-up (looking up the model costs nothing),
+// so /api/status is right before the first message is sent.
+async function checkCredentials() {
+  try {
+    await client.models.retrieve(MODEL);
+    console.log(`AI connected (${MODEL}).`);
+  } catch (error) {
+    if (
+      error instanceof Anthropic.CredentialsError ||
+      error instanceof Anthropic.AuthenticationError ||
+      error instanceof Anthropic.PermissionDeniedError
+    ) {
+      demoMode = true;
+      console.warn("No working API key — answering in demo mode (see README).");
+    } else {
+      console.warn(`Could not check the API key yet: ${error.message}`);
+    }
+  }
+}
+
 server.listen(PORT, () => {
   console.log(`SpeakSmart AI running at http://localhost:${PORT}`);
+  checkCredentials();
 });
