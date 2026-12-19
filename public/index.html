@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF6EC" />
+  <title>SpeakSmart AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19z"/></symbol>
+      <symbol id="i-masks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h9v5.5a4.5 4.5 0 0 1-9 0z"/><path d="M12.5 11h8v4.5a4 4 0 0 1-7.6 1.7"/><path d="M6.5 11.5c.9.7 2.1.7 3 0"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/><path d="M8.5 10h7M8.5 13h4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="phone" id="app">
+    <!-- ============ HOME ============ -->
+    <section class="screen is-active" data-screen="home">
+      <header class="home-header">
+        <div>
+          <p class="eyebrow" id="greeting">Good morning,</p>
+          <h1 class="home-name" id="homeName">Friend</h1>
+        </div>
+        <button class="avatar" data-go="profile" aria-label="Open profile"><span id="avatarInitial">F</span></button>
+      </header>
+
+      <div class="hero">
+        <div class="mic-stage">
+          <span class="ring ring-1"></span><span class="ring ring-2"></span>
+          <button class="mic-btn" id="homeMic" aria-label="Start speaking">
+            <svg><use href="#i-mic"/></svg>
+          </button>
+        </div>
+        <h2 class="hero-title">Ready to practice English?</h2>
+        <p class="hero-sub">Speak naturally and improve your English.</p>
+        <span class="status-pill" id="micStatus"><i></i><span>Microphone ready — tap to start</span></span>
+      </div>
+
+      <div class="demo-banner" id="demoBanner" hidden>
+        <strong>Demo mode.</strong> Claude isn't connected, so replies and corrections come from a small built-in coach. See the README to connect it.
+      </div>
+
+      <h3 class="section-title">Choose how to practice</h3>
+      <div class="mode-cards">
+        <button class="mode-card" data-go="topics">
+          <span class="mode-icon teal"><svg><use href="#i-chat"/></svg></span>
+          <span class="mode-text"><strong>Practice Daily Conversations</strong><small>Everyday topics, one question at a time</small></span>
+          <svg class="chev"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="mode-card" data-go="roleplay">
+          <span class="mode-icon amber"><svg><use href="#i-masks"/></svg></span>
+          <span class="mode-text"><strong>Role Play Practice</strong><small>Interviews, restaurants, travel and more</small></span>
+          <svg class="chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+
+      <div class="streak-card" data-go="progress" role="button" tabindex="0">
+        <div><strong id="homeStreak">0</strong><small>day streak</small></div>
+        <div><strong id="homeSentences">0</strong><small>sentences</small></div>
+        <div><strong id="homeAccuracy">–</strong><small>accuracy</small></div>
+      </div>
+    </section>
+
+    <!-- ============ DAILY TOPICS ============ -->
+    <section class="screen" data-screen="topics">
+      <header class="page-header"><h1>Daily Conversations</h1><p>Pick a topic and just start talking.</p></header>
+      <div class="list" id="topicList"></div>
+    </section>
+
+    <!-- ============ ROLE PLAY ============ -->
+    <section class="screen" data-screen="roleplay">
+      <header class="page-header"><h1>Role Play Practice</h1><p>Rehearse real situations before they happen.</p></header>
+      <div class="list" id="scenarioList"></div>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section class="screen" data-screen="progress">
+      <header class="page-header"><h1>Your Progress</h1><p>Every sentence you speak counts.</p></header>
+      <div class="stat-grid">
+        <div class="stat"><strong id="statSentences">0</strong><small>Sentences spoken</small></div>
+        <div class="stat"><strong id="statAccuracy">–</strong><small>Correct first time</small></div>
+        <div class="stat"><strong id="statStreak">0</strong><small>Day streak</small></div>
+        <div class="stat"><strong id="statSessions">0</strong><small>Conversations</small></div>
+      </div>
+      <h3 class="section-title">Recent corrections</h3>
+      <div class="list" id="reviewList"></div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section class="screen" data-screen="profile">
+      <header class="page-header"><h1>Profile</h1><p>Set up SpeakSmart the way you like it.</p></header>
+      <div class="card form">
+        <label class="field"><span>Your name</span><input id="nameInput" type="text" maxlength="30" placeholder="Enter your name" autocomplete="given-name" /></label>
+        <div class="field"><span>English level</span>
+          <div class="segmented" id="levelPicker">
+            <button data-level="beginner">Beginner</button>
+            <button data-level="intermediate">Intermediate</button>
+            <button data-level="advanced">Advanced</button>
+          </div>
+        </div>
+        <label class="field row"><span>Read AI replies aloud</span><input id="autoSpeak" type="checkbox" class="switch" /></label>
+        <label class="field"><span>Speaking speed <em id="rateLabel">Normal</em></span><input id="rateInput" type="range" min="0.7" max="1.2" step="0.05" /></label>
+        <label class="field"><span>AI voice</span><select id="voiceSelect"></select></label>
+      </div>
+      <button class="text-btn danger" id="resetBtn">Reset my progress</button>
+    </section>
+
+    <!-- ============ CONVERSATION ============ -->
+    <section class="screen chat" data-screen="chat">
+      <header class="chat-header">
+        <button class="icon-btn" id="chatBack" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+        <div class="chat-title"><strong id="chatTitle">Free conversation</strong><small id="chatSub">Speak naturally</small></div>
+        <button class="icon-btn" id="muteBtn" aria-label="Toggle AI voice"><svg><use href="#i-sound"/></svg></button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <footer class="composer">
+        <p class="live" id="liveText">Tap the microphone and speak</p>
+        <form class="type-row" id="typeForm" hidden>
+          <input id="typeInput" type="text" placeholder="Type your sentence…" autocomplete="off" maxlength="500" />
+          <button class="icon-btn solid" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+        </form>
+        <div class="composer-row">
+          <button class="icon-btn ghost" id="keyboardBtn" aria-label="Type instead"><svg><use href="#i-keyboard"/></svg></button>
+          <button class="mic-btn small" id="chatMic" aria-label="Start speaking"><svg><use href="#i-mic"/></svg></button>
+          <span class="composer-spacer"></span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============ NAV ============ -->
+    <nav class="tabbar" id="tabbar">
+      <button data-go="home" class="is-active"><svg><use href="#i-home"/></svg><span>Home</span></button>
+      <button data-go="roleplay"><svg><use href="#i-masks"/></svg><span>Role Play</span></button>
+      <button data-go="progress"><svg><use href="#i-chart"/></svg><span>Progress</span></button>
+      <button data-go="profile"><svg><use href="#i-user"/></svg><span>Profile</span></button>
+    </nav>
+
+    <!-- ============ WELCOME ============ -->
+    <div class="sheet-backdrop" id="welcome" hidden>
+      <form class="sheet" id="welcomeForm">
+        <span class="mode-icon amber big"><svg><use href="#i-mic"/></svg></span>
+        <h2>Welcome to SpeakSmart AI</h2>
+        <p>Talk with an AI partner, get gentle grammar corrections, and build confidence. What should we call you?</p>
+        <input id="welcomeName" type="text" maxlength="30" placeholder="Your name" autocomplete="given-name" />
+        <button class="primary-btn">Let's start</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

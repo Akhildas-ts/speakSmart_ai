@@ -8,6 +8,5 @@ mobile/.dart_tool/
 # macOS
 .DS_Store
 
-# Not part of the mobile project: the old web version and the PDF source page
-public/
+# Source page of the PDF guide
 docs/*.html

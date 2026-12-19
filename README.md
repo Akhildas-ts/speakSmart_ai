@@ -18,6 +18,7 @@ An AI-powered English speaking and grammar correction app. Speak into the microp
 |---|---|
 | `mobile/` | **The mobile app** (Flutter, Dart). Runs on Android and iPhone. |
 | `server.js`, `demo.js` | The backend. Keeps the AI key private and calls Claude. |
+| `public/` | A web version of the same app, served by the backend at http://localhost:3000. |
 | `docs/` | A PDF guide for connecting a phone to the server. |
 
 Inside `mobile/lib/`:
