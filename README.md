@@ -18,7 +18,7 @@ An AI-powered English speaking and grammar correction app. Speak into the microp
 |---|---|
 | `mobile/` | **The mobile app** (Flutter, Dart). Runs on Android and iPhone. |
 | `server.js`, `demo.js` | The backend. Keeps the AI key private and calls Claude. |
-| `public/` | An earlier web version of the same app, served by the backend. |
+| `docs/` | A PDF guide for connecting a phone to the server. |
 
 Inside `mobile/lib/`:
 
@@ -105,4 +105,3 @@ Flutter (Dart) · `speech_to_text` · `flutter_tts` · Node.js · Anthropic Clau
 - Speech recognition and text-to-speech come from the phone itself. If voice input isn't available, the keyboard button in the conversation screen lets you type instead.
 - The backend must be reachable from the phone. For a demo, run it on a laptop on the same Wi-Fi.
 - The default model is `claude-haiku-5-5`, the low-cost option (about $0.30 per 1,000 sentences). Set `SPEAKSMART_MODEL=claude-opus-5-5` in `.env` for the larger model.
-# speakSmart_ai

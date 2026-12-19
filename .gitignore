@@ -1,0 +1,13 @@
+node_modules/
+.env
+
+# Flutter
+mobile/build/
+mobile/.dart_tool/
+
+# macOS
+.DS_Store
+
+# Not part of the mobile project: the old web version and the PDF source page
+public/
+docs/*.html

@@ -1,0 +1,14 @@
+{
+  "name": "speaksmart-ai",
+  "version": "1.0.0",
+  "description": "AI-powered English speaking and grammar correction application",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
